@@ -1,5 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/AwXt-p7h)
-
 # Swiped UNC
 
 > Buy and sell UNC dining swipes with live chat, an AI nutrition planner, and a dashboard to track every meal. Built for COMP 426 by Lauren Meintzer, Logan Oscher, Clay Parr, and Ryder Klein.
@@ -16,8 +14,9 @@ Swiped UNC is a full-stack web app that lets Carolina students list, buy, and tr
 
 ## Quick Links
 
-- Live UI previews: `public/f04/dashboard.png`, `sell.png`, `chat.png`, `signup.png`
-- Design/architecture notes: `docs/DESIGN.md`
+- [Design document](docs/design.md)
+- [Realtime chat setup](docs/REALTIME_CHAT_SETUP.md)
+- [Screenshots](#screenshots)
 
 ## Screenshots
 
@@ -48,10 +47,12 @@ Swiped UNC is a full-stack web app that lets Carolina students list, buy, and tr
    ```bash
    npm install
    ```
-2. Copy envs and fill in secrets:
+2. Create a `.env.local` file with the variables listed under [Environment Variables](#environment-variables):
    ```bash
-   cp .env.example .env.local
-   # OPENAI_KEY, DATABASE_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+   OPENAI_KEY=
+   DATABASE_URL=
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
    ```
 3. Run the app:
    ```bash
@@ -69,25 +70,27 @@ Swiped UNC is a full-stack web app that lets Carolina students list, buy, and tr
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase anon/public client key.
 
-Keep populated env files out of version control. The example file documents the required keys only.
+Keep populated env files out of version control.
 
 ## Useful Scripts
 
 - `npm run dev` — Start Next.js locally.
 - `npm run build` / `npm start` — Production build and serve.
 - `npm run lint` — Run eslint across the repo.
+- `npm run prettier` — Format the codebase with Prettier.
 - `npm run scrape-cds-menu` — Scrape the campus dining site and refresh menu data (writes to `data/`).
 
 ## Project Structure
 
 - `pages/` — Next.js routes for dashboard, buy/sell, chat, settings, auth.
 - `components/` — Reusable UI (cards, charts, tables, chat UI, logos).
-- `lib/` — Supabase client, Drizzle schema, tRPC router, utilities.
-- `data/` — Menu data ingested by the NutriAI assistant.
-- `server/` — API/server-side helpers for Supabase and tRPC.
+- `server/api/` — tRPC root and routers (swipes, transactions, conversations, messages, profiles, NutriAI).
+- `server/db/` — Drizzle schema (`schema.ts`).
+- `utils/` — Supabase, tRPC, and OpenAI clients plus small helpers.
+- `data/` — Dining hall menus and nutrition facts used by NutriAI.
 - `scripts/` — Utility scripts such as CDS menu scraping.
 - `public/f04/` — Static assets and design screenshots.
-- `docs/` — Design document and database diagram reference.
+- `docs/` — Design document and realtime chat setup notes.
 
 ## How It Works
 
@@ -97,7 +100,7 @@ Keep populated env files out of version control. The example file documents the 
 - Transactions record purchases/negotiations and feed the dashboard aggregations.
 - NutriAI uses OpenAI plus scraped CDS menu data to answer nutrition-only questions about current offerings.
 
-## Notes for Reviewers
+## Notes
 
 - Tested primarily on Node 20+. If you hit install issues on other Node versions, upgrade before retrying.
 - Payment happens off-platform; prices are stored for tracking only.
